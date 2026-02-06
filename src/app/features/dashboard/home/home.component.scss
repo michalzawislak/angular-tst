@@ -1,0 +1,81 @@
+@import '../../../../styles/variables';
+@import '../../../../styles/mixins';
+
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-title {
+  margin-bottom: $spacing-lg;
+}
+
+.welcome-card {
+  @include card;
+  margin-bottom: $spacing-lg;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--color-text-light);
+  
+  h2 {
+    margin-bottom: $spacing-sm;
+    color: var(--color-text-light);
+  }
+  
+  p {
+    margin: $spacing-xs 0;
+    opacity: 0.9;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.dashboard-card {
+  @include card;
+  text-align: center;
+  
+  h3 {
+    margin-bottom: $spacing-md;
+    color: var(--color-text-secondary);
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+  }
+  
+  &__value {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__label {
+    color: var(--color-text-secondary);
+    font-size: $font-size-sm;
+  }
+}
+
+.info-section {
+  @include card;
+  
+  h2 {
+    margin-bottom: $spacing-md;
+  }
+  
+  ul {
+    list-style: disc;
+    padding-left: $spacing-lg;
+    
+    li {
+      margin-bottom: $spacing-sm;
+      line-height: 1.6;
+      
+      strong {
+        color: var(--color-primary);
+      }
+    }
+  }
+}

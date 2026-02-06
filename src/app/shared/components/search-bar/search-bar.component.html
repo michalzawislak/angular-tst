@@ -1,0 +1,27 @@
+<div class="search-container">
+  <input 
+    type="text"
+    [value]="searchQuery()"
+    (input)="onSearchChange($event)"
+    placeholder="Szukaj..."
+    class="search-input"
+  />
+  
+  @if (isSearching()) {
+    <div class="search-loading">Wyszukiwanie...</div>
+  }
+  
+  @if (searchResults().length > 0) {
+    <div class="search-results">
+      @for (result of searchResults(); track result.id) {
+        <a 
+          [routerLink]="result.link" 
+          (click)="clearSearch()"
+          class="search-results__item">
+          <span class="search-results__title">{{ result.title }}</span>
+          <span class="search-results__type">{{ result.type }}</span>
+        </a>
+      }
+    </div>
+  }
+</div>

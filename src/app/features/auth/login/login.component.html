@@ -1,0 +1,77 @@
+<div class="login-page">
+  <div class="login-page__form-section">
+    <div class="login-form-container">
+      <div class="login-form-header">
+        <h1 class="login-form-header__title">Witaj ponownie!</h1>
+        <p class="login-form-header__subtitle">Zaloguj się do swojego konta</p>
+      </div>
+      
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        @if (error()) {
+          <div class="login-form__error">
+            {{ error() }}
+          </div>
+        }
+        
+        <div class="login-form__field">
+          <label for="email" class="login-form__label">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="login-form__input"
+            placeholder="twoj@email.com"
+            [value]="email()"
+            (input)="email.set($any($event.target).value)"
+            [disabled]="isLoading()"
+          />
+        </div>
+        
+        <div class="login-form__field">
+          <label for="password" class="login-form__label">Hasło</label>
+          <input
+            id="password"
+            type="password"
+            class="login-form__input"
+            placeholder="••••••••"
+            [value]="password()"
+            (input)="password.set($any($event.target).value)"
+            [disabled]="isLoading()"
+          />
+        </div>
+        
+        <button 
+          type="submit" 
+          class="login-form__submit"
+          [disabled]="isLoading()">
+          @if (isLoading()) {
+            Logowanie...
+          } @else {
+            Zaloguj się
+          }
+        </button>
+        
+        <div class="login-form__hint">
+          <p class="login-form__hint-title">Dane testowe:</p>
+          <p><strong>Email:</strong> admin&#64;example.com</p>
+          <p><strong>Hasło:</strong> password</p>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <div class="login-page__image-section">
+    <div class="login-image">
+      <div class="login-image__content">
+        <h2 class="login-image__title">Angular TST</h2>
+        <p class="login-image__description">
+          Nowoczesna architektura enterprise
+        </p>
+        <div class="login-image__features">
+          <div class="feature-badge">Angular 19</div>
+          <div class="feature-badge">Signals</div>
+          <div class="feature-badge">Standalone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

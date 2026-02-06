@@ -1,0 +1,88 @@
+@import '../../../../styles/variables';
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-md;
+  height: 100%;
+  
+  .search-input {
+    flex: 1;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: $font-size-sm;
+    background-color: #f8fafc;
+    transition: all $transition-base;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: var(--color-bg-light);
+    }
+    
+    &::placeholder {
+      color: var(--color-text-secondary);
+    }
+  }
+  
+  .search-loading {
+    position: absolute;
+    top: 100%;
+    left: $spacing-md;
+    right: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: $font-size-sm;
+    color: var(--color-text-secondary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+  
+  .search-results {
+    position: absolute;
+    top: 100%;
+    left: $spacing-md;
+    right: $spacing-md;
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+    
+    &__item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px $spacing-md;
+      color: var(--color-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-border);
+      transition: background-color $transition-base;
+      
+      &:hover {
+        background-color: var(--color-hover);
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+    
+    &__title {
+      font-size: $font-size-sm;
+      font-weight: 500;
+    }
+    
+    &__type {
+      font-size: $font-size-xs;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+    }
+  }
+}

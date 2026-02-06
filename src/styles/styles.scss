@@ -1,0 +1,30 @@
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+@import 'layout';
+@import 'typography';
+@import 'utilities';
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-bg-light: #{$color-bg-light};
+  --color-bg-dark: #{$color-bg-dark};
+  --color-sidebar-bg: #{$color-sidebar-bg};
+  --color-text: #{$color-text};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-light: #{$color-text-light};
+  --color-border: #{$color-border};
+  --color-hover: #{$color-hover};
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+[data-theme="dark"] {
+  --color-bg-light: #{$color-bg-dark};
+  --color-text: #{$color-text-light};
+  --color-border: #334155;
+}

@@ -1,0 +1,32 @@
+@import '../../../../../styles/variables';
+
+.layout-container {
+  display: flex;
+  height: 100vh;
+  
+  .layout-sidebar {
+    width: 256px;
+    background-color: var(--color-sidebar-bg);
+    flex-shrink: 0;
+  }
+  
+  .layout-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    
+    .layout-search {
+      height: 64px;
+      border-bottom: 1px solid var(--color-border);
+      background-color: var(--color-bg-light);
+    }
+    
+    .layout-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: $spacing-lg;
+      background-color: #f8fafc;
+    }
+  }
+}

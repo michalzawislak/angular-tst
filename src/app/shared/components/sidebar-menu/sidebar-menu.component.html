@@ -1,0 +1,30 @@
+<nav class="sidebar-nav">
+  <div class="sidebar-nav__header">
+    <h2 class="sidebar-nav__title">Angular TST</h2>
+  </div>
+  
+  <div class="sidebar-nav__items">
+    @for (item of menuItems(); track item.id) {
+      <a 
+        [routerLink]="item.route" 
+        routerLinkActive="active"
+        class="sidebar-nav__item">
+        {{ item.label }}
+      </a>
+    }
+  </div>
+  
+  @if (currentUser(); as user) {
+    <div class="sidebar-nav__footer">
+      <div class="sidebar-nav__user">
+        <div class="sidebar-nav__user-info">
+          <span class="sidebar-nav__user-name">{{ user.name }}</span>
+          <span class="sidebar-nav__user-email">{{ user.email }}</span>
+        </div>
+        <button (click)="logout()" class="sidebar-nav__logout">
+          Wyloguj
+        </button>
+      </div>
+    </div>
+  }
+</nav>

@@ -1,0 +1,35 @@
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+
+.hidden {
+  display: none;
+}
+
+@include responsive($breakpoint-tablet) {
+  .hidden-tablet {
+    display: none;
+  }
+}
+
+@include responsive($breakpoint-desktop) {
+  .hidden-desktop {
+    display: none;
+  }
+}
